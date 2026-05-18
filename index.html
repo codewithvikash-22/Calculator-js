@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mera Calculator</title>
+  <style>
+    body{display:flex;justify-content:center;align-items:center;height:100vh;background:#0d1117;margin:0;font-family:sans-serif}
+    .calc{background:#161b22;padding:20px;border-radius:12px;border:1px solid #30363d}
+    #display{width:280px;height:70px;font-size:2.5rem;text-align:right;margin-bottom:15px;border:none;background:#0d1117;color:#58a6ff;padding:10px;border-radius:8px}
+    .btns{display:grid;grid-template-columns:repeat(4,70px);gap:12px}
+    button{height:60px;font-size:1.3rem;border:none;border-radius:8px;background:#21262d;color:#c9d1d9;cursor:pointer}
+    button:hover{background:#30363d}
+    .op{background:#ff7b72;color:#0d1117}
+    .eq{background:#238636;color:white;grid-column:span 2}
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <input id="display" disabled>
+    <div class="btns">
+      <button onclick="clr()">AC</button>
+      <button onclick="del()">DEL</button>
+      <button class="op" onclick="add('/')">÷</button>
+      <button class="op" onclick="add('*')">×</button>
+      <button onclick="add('7')">7</button>
+      <button onclick="add('8')">8</button>
+      <button onclick="add('9')">9</button>
+      <button class="op" onclick="add('-')">-</button>
+      <button onclick="add('4')">4</button>
+      <button onclick="add('5')">5</button>
+      <button onclick="add('6')">6</button>
+      <button class="op" onclick="add('+')">+</button>
+      <button onclick="add('1')">1</button>
+      <button onclick="add('2')">2</button>
+      <button onclick="add('3')">3</button>
+      <button onclick="add('.')">.</button>
+      <button onclick="add('0')">0</button>
+      <button class="eq" onclick="calc()">=</button>
+    </div>
+  </div>
+<script>
+  let d = document.getElementById('display');
+  function add(v){d.value+=v}
+  function clr(){d.value=''}
+  function del(){d.value=d.value.slice(0,-1)}
+  function calc(){try{d.value=eval(d.value)}catch{d.value='Error'}}
+</script>
+</body>
+</html>
